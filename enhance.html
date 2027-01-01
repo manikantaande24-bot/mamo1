@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>MamoTools — Image Enhancer</title>
+ <meta name="description" content="Choose a photo to automatically improve lighting, colour and fine detail. Your files stay in your browser.">
+ <link rel="icon" href="mark.svg"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="media.css">
+ <script>try{document.documentElement.dataset.theme=localStorage.getItem('mamoTheme')||localStorage.getItem('folioTheme')||'light'}catch{}</script>
+</head>
+<body>
+<header id="site"></header>
+<main class="media enhance">
+ <div class="intro"><h1>Image Enhancer</h1><p>Choose a photo to automatically improve lighting, colour and fine detail.</p></div>
+ <input type="file" id="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+ <section class="zone" id="zone">
+  <button id="pick">
+   <span aria-hidden="true" class="sprite"></span>
+   <strong>Drop an image here</strong>
+   <span class="hint">JPG, PNG or WebP · Up to 100 MB and 120 MP</span>
+   <span class="action"><s data-icon="ImagePlus"></s>Choose Image</span>
+  </button>
+ </section>
+ <section class="work" hidden>
+  <div class="filebar">
+   <s data-icon="FileImage"></s><div class="info"><strong id="filename"></strong><p id="detail"></p></div>
+   <button id="change"><s data-icon="RefreshCw"></s>Change</button><button id="remove" aria-label="Remove image"><s data-icon="X"></s></button>
+  </div>
+  <div class="layout">
+   <div class="left">
+    <div class="preview">
+     <div id="pair">
+      <canvas id="original"></canvas><canvas id="edited"></canvas>
+      <span class="tag">Original</span><span class="tag right">Enhanced</span>
+      <div id="divider"><s data-icon="ChevronsLeftRight"></s></div>
+      <input aria-label="Compare before and after" type="range" id="compare" min="0" max="100" value="45">
+     </div>
+    </div>
+    <div class="modes" role="group" aria-label="Preview mode">
+     <button id="before" aria-pressed="false">Original</button>
+     <button id="split" aria-pressed="false">Compare</button>
+     <button id="after" aria-pressed="true">Enhanced</button>
+    </div>
+   </div>
+   <div class="controls">
+    <div class="row"><h2 id="mode"><s data-icon="Sparkles"></s>Auto enhance</h2><button id="reset"><s data-icon="RotateCcw"></s>Reset</button></div>
+    <p id="summary">Analysing your image…</p>
+    <div id="strengthGroup">
+     <label for="strength">Strength<output id="amount" for="strength">100%</output></label>
+     <input id="strength" type="range" min="0" max="150" value="100" step="5">
+     <div class="scale"><span>Original</span><span>Stronger</span></div>
+    </div>
+    <button id="auto" hidden><s data-icon="WandSparkles"></s>Restore auto settings</button>
+    <details id="manual"><summary>Fine-tune adjustments</summary><div id="sliders"></div></details>
+    <div class="row export"><label for="format">File format</label><select id="format"><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></div>
+    <div id="wait" hidden><div class="row"><span id="status" role="status"></span><button id="cancel">Cancel</button></div><progress max="100"></progress></div>
+    <button class="solid" id="run" hidden>Prepare download</button>
+    <a class="action" id="save" hidden download>Download Image</a>
+    <p id="outInfo" role="status"></p>
+    <div id="saveOptions" hidden></div>
+   </div>
+  </div>
+ </section>
+ <p id="error" role="alert" hidden></p>
+ <p class="privacy"><s data-icon="LockKeyhole"></s> Your files stay on this device</p>
+</main>
+<script type="module" src="enhance.js"></script></body></html>

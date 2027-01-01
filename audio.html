@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>MamoTools — Video to Audio</title>
+ <meta name="description" content="Save the audio from your video as MP3, WAV or M4A. Your files stay in your browser.">
+ <link rel="icon" href="mark.svg"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="media.css">
+ <script>try{document.documentElement.dataset.theme=localStorage.getItem('mamoTheme')||localStorage.getItem('folioTheme')||'light'}catch{}</script>
+</head>
+<body>
+<header id="site"></header>
+<main class="media audio">
+ <div class="intro"><h1>Video to Audio</h1><p>Save the audio from your video as MP3, WAV or M4A.</p></div>
+ <input type="file" id="file" accept="video/*,.mov,.mp4,.mkv,.m4v,.webm" hidden>
+ <section class="zone" id="zone">
+  <button id="pick">
+   <span aria-hidden="true" class="sprite"></span>
+   <strong>Drop a video here</strong>
+   <span class="hint">MP4, MOV, WebM or MKV · Up to 2 GB</span>
+   <span class="action"><s data-icon="FileVideo"></s>Choose Video</span>
+  </button>
+ </section>
+ <section class="work" hidden>
+  <div class="filebar">
+   <s data-icon="Film"></s><div class="info"><strong id="filename"></strong><p id="detail"></p></div>
+   <button id="change"><s data-icon="RefreshCw"></s>Change</button><button id="remove" aria-label="Remove video"><s data-icon="X"></s></button>
+  </div>
+  <div class="layout">
+   <div class="left">
+    <video id="video" controls playsinline preload="metadata" aria-label="Video preview"></video>
+    <p class="caption" id="vHint">Play your original video here.</p>
+   </div>
+   <div class="controls">
+    <h2>Audio settings</h2>
+    <label for="format">Output format</label>
+    <select id="format"><option value="mp3">MP3</option><option value="wav">WAV</option><option id="aac" value="m4a">M4A</option></select>
+    <div id="quality"><label for="rate">Audio quality</label>
+     <select id="rate"><option value="128">128 kbps · Compact</option><option value="192" selected>192 kbps · Standard</option><option value="256">256 kbps · High</option><option value="320">320 kbps · Highest</option></select>
+    </div>
+    <p id="explain"></p>
+    <button class="solid" id="run"><s data-icon="AudioLines"></s>Convert to MP3</button>
+   </div>
+  </div>
+  <div id="result" hidden>
+   <div class="row"><h2>Audio ready</h2><p id="outInfo"></p></div>
+   <audio id="player" aria-label="Audio preview" controls></audio>
+   <a id="save" class="action" download><s data-icon="Download"></s>Download audio</a>
+   <div id="saveOptions" hidden></div>
+  </div>
+ </section>
+ <div id="wait" hidden><div class="row"><span id="status" role="status"></span><button id="cancel">Cancel</button></div><progress max="100"></progress></div>
+ <p id="error" role="alert" hidden></p>
+ <p class="privacy"><s data-icon="LockKeyhole"></s> Your files stay on this device</p>
+<p class="credit">Powered by <a href="https://mediabunny.dev/" rel="noopener" target="_blank">Mediabunny</a> and <a href="https://lame.sourceforge.io/" target="_blank" rel="noopener">LAME</a> · <a href="engine/audio-licenses.txt" target="_blank">Licences</a></p></main>
+<script type="module" src="audio.js"></script></body></html>

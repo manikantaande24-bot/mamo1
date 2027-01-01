@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MamoTools — Online PDF Editor</title><meta name="description" content="Add text, highlight, draw, sign and organise PDF pages in your browser. Download your edited PDF without uploading your files."><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=10"></head>
+<body>
+<header>
+ <a href="./" class="brand" aria-label="All tools" title="All tools"><img src="mark.svg" width="34" alt=""><span>Mamo<b>Tools</b></span></a><i></i>
+ <button id="rename" title="Rename document"><span id="filename">Alpine Escape.pdf</span><s data-i="Pencil"></s></button>
+ <div class="space"></div>
+ <a class="toolHome" href="./"><s data-i="LayoutGrid"></s>All tools</a><button id="help" title="Help and shortcuts"><s data-i="CircleHelp"></s></button>
+ <button class="outlined" id="open"><s data-i="FolderOpen"></s><span>Open PDF</span></button>
+ <button class="primary" id="download"><s data-i="Download"></s><span>Download<span class="wide"> PDF</span></span></button>
+</header>
+<nav aria-label="Editor toolbar">
+ <div class="history"><button id="toggle" title="Toggle pages"><s data-i="PanelLeft"></s></button><i></i><button id="undo" title="Undo (Ctrl+Z)" disabled><s data-i="Undo2"></s></button><button id="redo" title="Redo (Ctrl+Shift+Z)" disabled><s data-i="Redo2"></s></button></div>
+ <div id="tools"></div>
+ <div class="zoom"><button id="less" title="Zoom out"><s data-i="Minus"></s></button><button id="percent" title="Zoom options">100% <s data-i="ChevronDown"></s></button><button id="more" title="Zoom in"><s data-i="Plus"></s></button><i></i><button id="fit" title="Fit page"><s data-i="Maximize"></s></button></div>
+</nav>
+<main>
+ <aside><div class="pagesHead">Pages <span id="count">3</span><div class="space"></div><button id="collapse" title="Collapse pages"><s data-i="PanelLeftClose"></s></button></div>
+ <div class="pageList"><div id="thumbs"></div><button id="add"><s data-i="Plus"></s>Add page</button></div></aside>
+ <div id="backdrop"></div>
+ <section id="workspace" aria-label="Document">
+ <div id="view" tabindex="0"><div id="stack"></div></div>
+ <div id="pager"><button id="prev" title="Previous page"><s data-i="ChevronLeft"></s></button>
+ <input type="text" inputmode="numeric" id="page" aria-label="Page number" value="1"><span class="of">/</span><span id="total">3</span>
+ <button id="next" title="Next page"><s data-i="ChevronRight"></s></button><i></i><button id="rotate" title="Rotate clockwise"><s data-i="RotateCw"></s></button><button id="duplicate" title="Duplicate page"><s data-i="Copy"></s></button><button id="remove" title="Delete page"><s data-i="Trash2"></s></button></div>
+ <div id="textStatus" role="status" hidden></div><div id="options" hidden></div>
+ </section>
+</main>
+<input type="file" id="file" accept=".pdf,application/pdf" hidden><input type="file" id="picture" accept="image/png,image/jpeg,image/webp" hidden>
+<div id="popover" hidden></div>
+<dialog id="modal"><div class="dialogHead"><h2></h2><button id="close" title="Close"><s data-i="X"></s></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div><div id="drop" hidden>Drop PDF to open</div><div id="busy" role="status">Opening PDF…</div>
+<script type="module" src="app.js?v=5"></script>
+</body></html>

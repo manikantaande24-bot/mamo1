@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Image Compressor for JPG, PNG &amp; WebP — MamoTools</title>
+<meta name="description" content="Choose lossless compression or set a target reduction without resizing images. Compress multiple PNG, JPEG and WebP images and download them in a ZIP.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="compress.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('mamoTheme')||localStorage.getItem('folioTheme')||'light'}catch{}</script>
+</head>
+<body>
+<header id="site"></header>
+<main class="compress">
+ <div class="intro"><h1>Image Compressor</h1><p>Compress images losslessly or choose a target file size.</p></div>
+ <section id="zone" aria-label="Choose images">
+  <button id="choose">
+   <span class="sprite photo"></span>
+   <strong>Drop images here</strong>
+   <span class="formats">JPG, PNG or WebP · Up to 100 MB and 250 MP each</span>
+   <span class="action"><s data-icon="ImagePlus"></s>Choose Images</span>
+  </button>
+ </section>
+ <input type="file" accept="image/png,image/jpeg,image/webp,.jpg,.jpeg,.png,.webp" multiple id="files" hidden>
+ <section class="settings" aria-label="Compression settings">
+  <div class="levelHead">
+   <label for="amount">Compression level</label>
+   <span id="estimate"></span>
+   <output id="level" for="amount">Lossless</output>
+  </div>
+  <input type="range" id="amount" min="0" max="95" step="1" value="0" aria-describedby="hint">
+  <div class="ends"><button type="button" id="reset">Lossless</button><span>95% smaller</span></div>
+  <p id="hint">Keep the original quality. Move the slider right to reduce file size further.</p>
+ </section>
+ <div class="preferences">
+  <div id="quality" class="quality"><s data-icon="ShieldCheck"></s>Lossless compression</div>
+  <label id="stripLabel"><input id="strip" type="checkbox" checked>Remove extra metadata</label>
+  <button id="about" aria-label="About metadata"><s data-icon="CircleHelp"></s></button>
+ </div>
+ <p id="note" role="status" hidden></p>
+ <section id="results" hidden>
+  <div class="row"><h2 id="summary">Images</h2><button id="clear"><s data-icon="Trash2"></s>Clear all</button></div>
+  <div id="rows"></div>
+  <div class="totals"><div><b id="gain">Optimising…</b><p id="numbers" aria-live="polite"></p></div>
+  <button class="solid" id="save" disabled><s data-icon="Download"></s>Download</button></div>
+ </section>
+ <p class="privacy"><s data-icon="LockKeyhole"></s> Your images stay on this device</p>
+</main>
+<dialog id="compare"><div class="row"><h2>Compare images</h2><button aria-label="Close preview"><s data-icon="X"></s></button></div><p id="fileInfo"></p>
+<div class="beforeAfter"><img id="before" alt="Original"><img id="after" alt="Optimised"><div id="handle"></div><input aria-label="Compare original and result" id="split" type="range" min="0" max="100" value="50"></div>
+<div class="row"><span id="left"></span><span id="right"></span></div></dialog>
+<dialog id="metadata" class="how"><div class="row"><h2>Extra metadata</h2><button aria-label="Close metadata help"><s data-icon="X"></s></button></div>
+<p>When enabled, MamoTools can remove optional comments, timestamps, text chunks and XMP data to save space. It keeps colour profiles and EXIF data, which may include location information.</p><p>Turn this setting off to keep metadata. Changing it reprocesses your images. The original files on your device are unchanged.</p></dialog>
+<script type="module" src="compress.js"></script></body></html>
